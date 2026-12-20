@@ -1,0 +1,27 @@
+services:
+  fridge-parse:
+    image: ${DOCKERHUB_USERNAME:-local}/fridge-parse:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      VLM_BASE_URL: ${VLM_BASE_URL}
+      VLM_MODEL: ${VLM_MODEL}
+      VLM_API_KEY: ${VLM_API_KEY}
+      API_TOKEN: ${API_TOKEN:-}
+      CACHE_DAYS: ${CACHE_DAYS:-30}
+    volumes:
+      - cache:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cache:

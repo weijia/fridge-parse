@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+coverage/
+*.log
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
+
+# 真实样本可能含个人信息的商品名，只在本地保存
+evals/fixtures/*.jpg
+evals/fixtures/*.png
+evals/fixtures/*.webp

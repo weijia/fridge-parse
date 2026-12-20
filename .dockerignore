@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+coverage
+.env
+.env.local
+*.log
+.DS_Store
+evals/fixtures/*.jpg
+evals/fixtures/*.png

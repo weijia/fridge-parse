@@ -1,0 +1,32 @@
+{
+  "name": "fridge-parse",
+  "version": "0.1.0",
+  "description": "把订单截图 / 小票 / 包装照片 / 冰箱实拍解析成 fridge-import/v1 JSON 的最小服务",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync:domain": "node scripts/sync-domain.mjs",
+    "build": "tsup",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.10",
+    "fastify": "^5.12.10",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
